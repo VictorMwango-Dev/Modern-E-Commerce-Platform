@@ -1,0 +1,7 @@
+# Ignore specific sensitive files
+DATABASE_LOGIN.md
+CHECK_DB_PASSWORD.md
+DATABASE_PASSWORD_STATUS.md
+*.sh
+api/config.php
+database/
