@@ -1,0 +1,2340 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THEOVERLORD - Premium Streetwear</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      overflow-x: hidden;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1a1a1a;
+      z-index: 1000;
+      padding: 1.2rem 2rem;
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links a:hover {
+      color: #ff6b35;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .search-icon, .user-icon {
+      cursor: pointer;
+      font-size: 1.3rem;
+      transition: color 0.3s;
+    }
+
+    .search-icon:hover, .user-icon:hover {
+      color: #ff6b35;
+    }
+
+    .cart-button {
+      position: relative;
+      background: #ff6b35;
+      color: #ffffff;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cart-button:hover {
+      background: #f7931e;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+    }
+
+    .cart-count {
+      background: #0a0a0a;
+      color: #ff6b35;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 80px;
+      height: 70%;
+      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 107, 53, 0.15) 0%, transparent 70%);
+      top: -200px;
+      right: -200px;
+    }
+
+    .hero-content {
+      text-align: center;
+      z-index: 1;
+      padding: 2rem;
+    }
+
+    .hero-title {
+      font-size: 4.5rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, #ffffff 0%, #ff6b35 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.4rem;
+      color: #999999;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    .cta-button {
+      background: #ff6b35;
+      color: #ffffff;
+      border: none;
+      padding: 1rem 3rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 1px;
+    }
+
+    .cta-button:hover {
+      background: #f7931e;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+    }
+
+    /* Auth Buttons */
+    .auth-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .auth-btn {
+      background: #1a1a1a;
+      color: #ffffff;
+      border: 2px solid #ff6b35;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .auth-btn:hover {
+      background: #ff6b35;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+    }
+
+    .auth-btn.buyer {
+      border-color: #4caf50;
+    }
+
+    .auth-btn.buyer:hover {
+      background: #4caf50;
+      box-shadow: 0 10px 30px rgba(76, 175, 80, 0.5);
+    }
+
+    .auth-btn.seller {
+      border-color: #ff6b35;
+    }
+
+    .auth-btn-icon {
+      font-size: 1.2rem;
+    }
+
+    /* Main Content */
+    .main-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-button {
+      background: #1a1a1a;
+      color: #ffffff;
+      border: 1px solid #2a2a2a;
+      padding: 0.7rem 1.5rem;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .filter-button:hover {
+      border-color: #ff6b35;
+      color: #ff6b35;
+    }
+
+    .filter-button.active {
+      background: #ff6b35;
+      border-color: #ff6b35;
+      color: #ffffff;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .product-card {
+      background: #1a1a1a;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: 1px solid #2a2a2a;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+      border-color: #ff6b35;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 320px;
+      background: #2a2a2a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #ff6b35;
+      color: #ffffff;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .product-category {
+      color: #999999;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: #ffffff;
+    }
+
+    .product-price {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #ff6b35;
+      margin-bottom: 1rem;
+    }
+
+    .add-to-cart {
+      width: 100%;
+      background: #2a2a2a;
+      color: #ffffff;
+      border: 1px solid #3a3a3a;
+      padding: 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .add-to-cart:hover {
+      background: #ff6b35;
+      border-color: #ff6b35;
+    }
+
+    /* Cart Sidebar */
+    .cart-sidebar {
+      position: fixed;
+      right: -450px;
+      top: 0;
+      width: 450px;
+      height: 100%;
+      background: #1a1a1a;
+      box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+      transition: right 0.3s;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-sidebar.open {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 2rem;
+      border-bottom: 1px solid #2a2a2a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-header h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .close-cart:hover {
+      color: #ff6b35;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 2rem;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .cart-item-image {
+      width: 80px;
+      height: 80px;
+      background: #2a2a2a;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .cart-item-details {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .cart-item-price {
+      color: #ff6b35;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .qty-btn {
+      background: #2a2a2a;
+      border: 1px solid #3a3a3a;
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s;
+    }
+
+    .qty-btn:hover {
+      background: #ff6b35;
+      border-color: #ff6b35;
+    }
+
+    .quantity {
+      font-weight: 700;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .remove-item {
+      background: none;
+      border: none;
+      color: #999999;
+      cursor: pointer;
+      font-size: 0.85rem;
+      text-decoration: underline;
+      transition: color 0.3s;
+    }
+
+    .remove-item:hover {
+      color: #ff6b35;
+    }
+
+    .cart-footer {
+      padding: 2rem;
+      border-top: 1px solid #2a2a2a;
+      background: #0a0a0a;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .checkout-button {
+      width: 100%;
+      background: #ff6b35;
+      color: #ffffff;
+      border: none;
+      padding: 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      letter-spacing: 1px;
+    }
+
+    .checkout-button:hover {
+      background: #f7931e;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+    }
+
+    .checkout-button:disabled {
+      background: #2a2a2a;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #999999;
+    }
+
+    .empty-cart-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    /* Checkout Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .checkout-modal {
+      background: #1a1a1a;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 90%;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-header {
+      padding: 2rem;
+      border-bottom: 1px solid #2a2a2a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .close-modal:hover {
+      color: #ff6b35;
+    }
+
+    .modal-content {
+      padding: 2rem;
+    }
+
+    .demo-notice {
+      background: rgba(255, 107, 53, 0.1);
+      border: 1px solid #ff6b35;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      color: #ff6b35;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: #2a2a2a;
+      border: 1px solid #3a3a3a;
+      color: #ffffff;
+      padding: 0.9rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #ff6b35;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .submit-order {
+      width: 100%;
+      background: #ff6b35;
+      color: #ffffff;
+      border: none;
+      padding: 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+      letter-spacing: 1px;
+      margin-top: 1rem;
+    }
+
+    .submit-order:hover {
+      background: #f7931e;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+    }
+
+    /* Success Message */
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    .success-message.active {
+      display: block;
+    }
+
+    .success-icon {
+      font-size: 5rem;
+      color: #4caf50;
+      margin-bottom: 1rem;
+    }
+
+    .success-message h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+
+    .success-message p {
+      color: #999999;
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .continue-shopping {
+      background: #ff6b35;
+      color: #ffffff;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.3s;
+    }
+
+    .continue-shopping:hover {
+      background: #f7931e;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .footer {
+      background: #0a0a0a;
+      border-top: 1px solid #1a1a1a;
+      padding: 3rem 2rem;
+      text-align: center;
+      color: #999999;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #999999;
+      text-decoration: none;
+      transition: color 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: #ff6b35;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+
+      .cart-sidebar {
+        width: 100%;
+        right: -100%;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+        margin: 1.5rem auto 0;
+      }
+
+      .auth-btn {
+        width: 100%;
+      }
+    }
+
+    /* Loading State */
+    .loading {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    /* Auth Modals */
+    .auth-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+    }
+
+    .auth-modal-overlay.active {
+      display: flex;
+    }
+
+    .auth-modal {
+      background: #1a1a1a;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 450px;
+      position: relative;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .auth-modal-header {
+      padding: 2rem 2rem 1rem;
+      border-bottom: 1px solid #2a2a2a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .auth-modal-header h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid #2a2a2a;
+      margin: 0 2rem;
+    }
+
+    .auth-tab {
+      flex: 1;
+      background: none;
+      border: none;
+      color: #999999;
+      padding: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s;
+      border-bottom: 2px solid transparent;
+    }
+
+    .auth-tab.active {
+      color: #ff6b35;
+      border-bottom-color: #ff6b35;
+    }
+
+    .auth-tab:hover {
+      color: #ffffff;
+    }
+
+    .auth-content {
+      padding: 2rem;
+    }
+
+    .auth-form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .auth-form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .auth-form-group input {
+      width: 100%;
+      background: #2a2a2a;
+      border: 1px solid #3a3a3a;
+      color: #ffffff;
+      padding: 0.9rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: border-color 0.3s;
+      box-sizing: border-box;
+    }
+
+    .auth-form-group input:focus {
+      outline: none;
+      border-color: #ff6b35;
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      background: #ff6b35;
+      color: #ffffff;
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.3s;
+      margin-top: 0.5rem;
+    }
+
+    .auth-submit-btn:hover {
+      background: #f7931e;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(255, 107, 53, 0.4);
+    }
+
+    .auth-error {
+      background: rgba(255, 68, 68, 0.1);
+      border: 1px solid #ff4444;
+      border-radius: 8px;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      color: #ff6b6b;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .auth-error.active {
+      display: block;
+    }
+
+    .auth-success {
+      background: rgba(76, 175, 80, 0.1);
+      border: 1px solid #4caf50;
+      border-radius: 8px;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      color: #4caf50;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .auth-success.active {
+      display: block;
+    }
+
+    .user-menu {
+      position: relative;
+    }
+
+    .user-menu-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 0.5rem;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      min-width: 200px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 1000;
+    }
+
+    .user-menu-dropdown.active {
+      display: block;
+    }
+
+    .user-menu-item {
+      padding: 1rem;
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.3s;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .user-menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .user-menu-item:hover {
+      background: #2a2a2a;
+    }
+
+    .user-menu-item.logout {
+      color: #ff6b6b;
+    }
+
+    .user-menu-item.logout:hover {
+      background: rgba(255, 107, 53, 0.1);
+    }
+
+    /* Google Sign-In Styling */
+    .google-signin-divider {
+      display: flex;
+      align-items: center;
+      margin: 1.5rem 0;
+      color: #999999;
+      font-size: 0.9rem;
+    }
+
+    .google-signin-divider::before,
+    .google-signin-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #2a2a2a;
+    }
+
+    .google-signin-divider span {
+      padding: 0 1rem;
+    }
+
+    .google-signin-button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: #ffffff;
+      color: #3c4043;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 1rem;
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .google-signin-button:hover {
+      background: #f8f9fa;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      border-color: #c4c4c4;
+    }
+
+    .google-signin-button:active {
+      background: #f1f3f4;
+    }
+
+    .google-icon {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+    }
+
+    .google-signin-container {
+      margin-top: 1rem;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+ </head>
+ <body><!-- Header -->
+  <header class="header">
+   <div class="header-content">
+    <div class="logo" id="storeName">
+     THEOVERLORD
+    </div>
+    <nav>
+     <ul class="nav-links">
+      <li><a href="#" data-filter="all">All</a></li>
+      <li><a href="#" data-filter="hoodies">Hoodies</a></li>
+      <li><a href="#" data-filter="tshirts">T-Shirts</a></li>
+      <li><a href="#" data-filter="jackets">Jackets</a></li>
+      <li><a href="#" data-filter="accessories">Accessories</a></li>
+     </ul>
+    </nav>
+    <div class="header-actions"><span class="search-icon">🔍</span> <div class="user-menu"><span class="user-icon" id="userIcon">👤</span><div class="user-menu-dropdown" id="userMenuDropdown"><div class="user-menu-item" id="loginMenuItem">Login / Sign Up</div><div class="user-menu-item logout" id="logoutMenuItem" style="display: none;">Logout</div></div></div> <button class="cart-button" id="cartToggle"> 🛒 <span class="cart-count" id="cartCount">0</span> </button>
+    </div>
+   </div>
+  </header><!-- Hero Section -->
+  <section class="hero">
+   <div class="hero-content">
+    <h1 class="hero-title" id="heroTitle">Dominate Your Style</h1>
+    <p class="hero-subtitle" id="heroSubtitle">Premium streetwear for those who lead</p>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+     <button class="cta-button" id="ctaButton">Shop Now</button>
+     <div class="auth-buttons" id="heroAuthButtons" style="display: none;">
+      <button class="auth-btn buyer" id="buyerSignupBtn">
+       <span class="auth-btn-icon">🛒</span>
+       <span>Buy Products</span>
+      </button>
+      <button class="auth-btn seller" id="sellerSignupBtn">
+       <span class="auth-btn-icon">📦</span>
+       <span>Sell Products</span>
+      </button>
+     </div>
+    </div>
+   </div>
+  </section><!-- Main Content -->
+  <main class="main-content"><!-- Filters -->
+   <div class="filters" id="filters"><button class="filter-button active" data-filter="all">All Products</button> <button class="filter-button" data-filter="hoodies">Hoodies</button> <button class="filter-button" data-filter="tshirts">T-Shirts</button> <button class="filter-button" data-filter="jackets">Jackets</button> <button class="filter-button" data-filter="accessories">Accessories</button>
+   </div><!-- Products Grid -->
+   <div class="products-grid" id="productsGrid"></div>
+  </main><!-- Cart Sidebar -->
+  <aside class="cart-sidebar" id="cartSidebar">
+   <div class="cart-header">
+    <h2 id="cartTitle">Your Cart</h2><button class="close-cart" id="closeCart">×</button>
+   </div>
+   <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+     <div class="empty-cart-icon">
+      🛒
+     </div>
+     <p>Your cart is empty</p>
+    </div>
+   </div>
+   <div class="cart-footer">
+    <div class="cart-total"><span>Total:</span> <span id="cartTotal">$0.00</span>
+    </div><button class="checkout-button" id="checkoutButton" disabled>Checkout</button>
+   </div>
+  </aside><!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+   <div class="checkout-modal">
+    <div class="modal-header">
+     <h2>Checkout</h2><button class="close-modal" id="closeModal">×</button>
+    </div>
+    <div class="modal-content">
+     <div class="demo-notice">
+      🎭 DEMO CHECKOUT - No real payment processing
+     </div>
+     <form id="checkoutForm">
+      <div class="form-group"><label for="fullName">Full Name *</label> <input type="text" id="fullName" required>
+      </div>
+      <div class="form-group"><label for="email">Email *</label> <input type="email" id="email" required>
+      </div>
+      <div class="form-group"><label for="phone">Phone Number *</label> <input type="tel" id="phone" required>
+      </div>
+      <div class="form-group"><label for="address">Shipping Address *</label> <textarea id="address" rows="3" required></textarea>
+      </div>
+      <div class="form-row">
+       <div class="form-group"><label for="city">City *</label> <input type="text" id="city" required>
+       </div>
+       <div class="form-group"><label for="zipCode">ZIP Code *</label> <input type="text" id="zipCode" required>
+       </div>
+      </div>
+      <div class="form-group"><label for="country">Country *</label> <select id="country" required> <option value="">Select Country</option> <option value="us">United States</option> <option value="uk">United Kingdom</option> <option value="ca">Canada</option> <option value="au">Australia</option> <option value="de">Germany</option> <option value="fr">France</option> </select>
+      </div><button type="submit" class="submit-order">Place Order</button>
+     </form>
+     <div class="success-message" id="successMessage">
+      <div class="success-icon">
+       ✓
+      </div>
+      <h3>Order Placed Successfully!</h3>
+      <p>Thank you for your demo order. In a real store, you would receive a confirmation email.</p><button class="continue-shopping" id="continueShopping">Continue Shopping</button>
+     </div>
+    </div>
+   </div>
+  </div><!-- Auth Modal -->
+  <div class="auth-modal-overlay" id="authModal">
+   <div class="auth-modal">
+    <div class="auth-modal-header">
+     <h2 id="authModalTitle">Welcome</h2><button class="close-modal" id="closeAuthModal">×</button>
+    </div>
+    <div class="auth-tabs">
+     <button class="auth-tab active" id="loginTab">Login</button>
+     <button class="auth-tab" id="signupTab">Sign Up</button>
+    </div>
+    <div class="auth-content">
+     <div class="auth-error" id="authError"></div>
+     <div class="auth-success" id="authSuccess"></div>
+     <form id="authForm">
+      <div class="auth-form-group" id="nameGroup" style="display: none;">
+       <label for="fullNameAuth">Full Name</label> <input type="text" id="fullNameAuth" placeholder="Enter your full name">
+      </div>
+      <div class="auth-form-group">
+       <label for="emailAuth">Email</label> <input type="email" id="emailAuth" required placeholder="Enter your email">
+      </div>
+      <div class="auth-form-group">
+       <label for="passwordAuth">Password</label> <input type="password" id="passwordAuth" required placeholder="Enter your password">
+      </div>
+      <div class="auth-form-group" id="confirmPasswordGroup" style="display: none;">
+       <label for="confirmPasswordAuth">Confirm Password</label> <input type="password" id="confirmPasswordAuth" placeholder="Confirm your password">
+      </div>
+      <div class="auth-form-group" id="roleGroup" style="display: none;">
+       <label for="userRole">I want to:</label> <select id="userRole" required> <option value="buyer">Buy Products</option> <option value="seller">Sell Products</option> </select>
+      </div><button type="submit" class="auth-submit-btn" id="authSubmitBtn">Login</button>
+     </form>
+     <div class="google-signin-divider">
+      <span>or</span>
+     </div>
+     <div class="google-signin-container">
+      <div id="googleSignInButton" class="google-signin-button">
+       <svg class="google-icon" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+       </svg>
+       <span id="googleSignInText">Continue with Google</span>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Footer -->
+  <footer class="footer">
+   <div class="footer-content">
+    <div class="footer-links"><a href="#">About Us</a> <a href="#">Contact</a> <a href="#">Shipping Info</a> <a href="#">Returns</a> <a href="#">Privacy Policy</a> <a href="#">Terms of Service</a>
+    </div>
+    <p>© 2024 THEOVERLORD. All rights reserved. Premium streetwear for the elite.</p>
+   </div>
+  </footer>
+  <script>
+    // API Configuration
+    const API_BASE_URL = window.location.origin + '/api';
+    
+    // Products array (will be loaded from API)
+    let products = [];
+
+    // API Helper Functions
+    async function apiRequest(endpoint, method = 'GET', data = null) {
+      const options = {
+        method: method,
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      };
+      
+      if (data) {
+        options.body = JSON.stringify(data);
+      }
+      
+      try {
+        const response = await fetch(`${API_BASE_URL}/${endpoint}`, options);
+        const result = await response.json();
+        
+        if (!response.ok) {
+          throw new Error(result.error || 'API request failed');
+        }
+        
+        return result;
+      } catch (error) {
+        console.error('API Error:', error);
+        throw error;
+      }
+    }
+
+    // Load products from API
+    async function loadProducts(category = 'all') {
+      try {
+        const categoryParam = category && category !== 'all' ? `?category=${category}` : '';
+        const response = await apiRequest(`products${categoryParam}`);
+        products = response.products || [];
+        return products;
+      } catch (error) {
+        console.error('Failed to load products:', error);
+        // Fallback to empty array if API fails
+        products = [];
+        return [];
+      }
+    }
+
+    // Cart State
+    let cart = [];
+    let currentFilter = 'all';
+
+    // Auth State
+    let currentUser = null;
+    let isLoginMode = true; // true for login, false for signup
+
+    // Check if user is logged in (from localStorage)
+    function loadUserSession() {
+      const savedUser = localStorage.getItem('currentUser');
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        updateUserUI();
+        // Redirect based on role if on wrong page
+        if (currentUser.role === 'seller' && !window.location.pathname.includes('seller.html')) {
+          // Don't auto-redirect on initial load, let user navigate
+        }
+      }
+    }
+
+    // Redirect user based on their role
+    function redirectBasedOnRole(role) {
+      if (role === 'seller') {
+        window.location.href = 'seller.html';
+      } else {
+        // Buyer stays on main page or goes to home
+        if (window.location.pathname.includes('seller.html')) {
+          window.location.href = 'index.html';
+        }
+      }
+    }
+
+    // Save user session
+    function saveUserSession(user) {
+      localStorage.setItem('currentUser', JSON.stringify(user));
+    }
+
+    // Clear user session
+    function clearUserSession() {
+      localStorage.removeItem('currentUser');
+      currentUser = null;
+      updateUserUI();
+    }
+
+    // Update UI based on user state
+    function updateUserUI() {
+      const userIcon = document.getElementById('userIcon');
+      const loginMenuItem = document.getElementById('loginMenuItem');
+      const logoutMenuItem = document.getElementById('logoutMenuItem');
+      const heroAuthButtons = document.getElementById('heroAuthButtons');
+
+      if (currentUser) {
+        if (userIcon) {
+          userIcon.textContent = '👤';
+          userIcon.title = `Logged in as ${currentUser.name || currentUser.email}`;
+        }
+        if (loginMenuItem) loginMenuItem.style.display = 'none';
+        if (logoutMenuItem) logoutMenuItem.style.display = 'block';
+        
+        // Hide auth buttons in hero when logged in
+        if (heroAuthButtons) heroAuthButtons.style.display = 'none';
+        
+        // Add seller dashboard link if user is a seller
+        if (currentUser.role === 'seller') {
+          let sellerLink = document.getElementById('sellerDashboardLink');
+          if (!sellerLink) {
+            const headerActions = document.querySelector('.header-actions');
+            if (headerActions) {
+              sellerLink = document.createElement('a');
+              sellerLink.id = 'sellerDashboardLink';
+              sellerLink.href = 'seller.html';
+              sellerLink.className = 'cart-button';
+              sellerLink.style.marginRight = '1rem';
+              sellerLink.textContent = '📦 Seller Dashboard';
+              headerActions.insertBefore(sellerLink, headerActions.firstChild);
+            }
+          }
+        } else {
+          // Remove seller link if not a seller
+          const sellerLink = document.getElementById('sellerDashboardLink');
+          if (sellerLink) sellerLink.remove();
+        }
+      } else {
+        if (userIcon) {
+          userIcon.textContent = '👤';
+          userIcon.title = 'Login / Sign Up';
+        }
+        if (loginMenuItem) loginMenuItem.style.display = 'block';
+        if (logoutMenuItem) logoutMenuItem.style.display = 'none';
+        
+        // Show auth buttons in hero when not logged in
+        if (heroAuthButtons) heroAuthButtons.style.display = 'flex';
+        
+        // Remove seller link if logged out
+        const sellerLink = document.getElementById('sellerDashboardLink');
+        if (sellerLink) sellerLink.remove();
+      }
+    }
+
+    // Default Config
+    const defaultConfig = {
+      store_name: 'THEOVERLORD',
+      hero_title: 'Dominate Your Style',
+      hero_subtitle: 'Premium streetwear for those who lead',
+      cta_button: 'Shop Now',
+      cart_title: 'Your Cart',
+      background_color: '#0a0a0a',
+      surface_color: '#1a1a1a',
+      text_color: '#ffffff',
+      primary_action_color: '#ff6b35',
+      secondary_action_color: '#f7931e',
+      font_family: 'Inter',
+      font_size: 16
+    };
+
+    // Render Products
+    async function renderProducts(filter = 'all') {
+      const grid = document.getElementById('productsGrid');
+      if (!grid) {
+        console.error('Products grid not found');
+        return;
+      }
+      
+      // Show loading state
+      grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: #999;">Loading products...</div>';
+      
+      try {
+        // Load products from API with filter
+        await loadProducts(filter);
+        
+        const filteredProducts = filter === 'all' 
+          ? products 
+          : products.filter(p => p.category === filter);
+        
+        if (filteredProducts.length === 0) {
+          grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: #999;">No products found.</div>';
+          return;
+        }
+        
+        grid.innerHTML = filteredProducts.map(product => `
+          <div class="product-card" data-id="${product.id}">
+            <div class="product-image">
+              ${product.emoji || ''}
+              ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+            </div>
+            <div class="product-info">
+              <div class="product-category">${product.category}</div>
+              <div class="product-name">${product.name}</div>
+              <div class="product-price">$${parseFloat(product.price).toFixed(2)}</div>
+              <button class="add-to-cart" onclick="addToCart(${product.id}, event)">Add to Cart</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (error) {
+        grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: #ff6b6b;">Failed to load products. Please refresh the page.</div>';
+      }
+    }
+
+    // Add to Cart
+    function addToCart(productId, event) {
+      const product = products.find(p => p.id === productId);
+      
+      if (!product) {
+        console.error('Product not found:', productId);
+        return;
+      }
+      
+      const existingItem = cart.find(item => item.id === productId);
+      
+      if (existingItem) {
+        existingItem.quantity++;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+      
+      updateCart();
+      
+      // Visual feedback
+      const button = event ? event.target : document.querySelector(`.product-card[data-id="${productId}"] .add-to-cart`);
+      if (button) {
+        const originalText = button.textContent;
+        button.textContent = 'Added! ✓';
+        button.style.background = '#4caf50';
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.style.background = '';
+        }, 1000);
+      }
+    }
+
+    // Update Cart
+    function updateCart() {
+      const cartCount = document.getElementById('cartCount');
+      const cartItems = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+      const checkoutButton = document.getElementById('checkoutButton');
+      
+      if (!cartCount || !cartItems || !cartTotal || !checkoutButton) {
+        return; // Elements not ready yet
+      }
+      
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      
+      cartCount.textContent = totalItems;
+      cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
+      
+      if (cart.length === 0) {
+        cartItems.innerHTML = `
+          <div class="empty-cart">
+            <div class="empty-cart-icon">🛒</div>
+            <p>Your cart is empty</p>
+          </div>
+        `;
+        checkoutButton.disabled = true;
+      } else {
+        cartItems.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <div class="cart-item-image">${item.emoji}</div>
+            <div class="cart-item-details">
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+              <div class="quantity-controls">
+                <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                <span class="quantity">${item.quantity}</span>
+                <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                <button class="remove-item" onclick="removeFromCart(${item.id})">Remove</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+        checkoutButton.disabled = false;
+      }
+    }
+
+    // Update Quantity
+    function updateQuantity(productId, change) {
+      const item = cart.find(i => i.id === productId);
+      if (item) {
+        item.quantity += change;
+        if (item.quantity <= 0) {
+          removeFromCart(productId);
+        } else {
+          updateCart();
+        }
+      }
+    }
+
+    // Remove from Cart
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCart();
+    }
+
+    // Filter Products
+    const filtersContainer = document.getElementById('filters');
+    if (filtersContainer) {
+      filtersContainer.addEventListener('click', (e) => {
+        if (e.target && e.target.classList.contains('filter-button')) {
+          document.querySelectorAll('.filter-button').forEach(btn => btn.classList.remove('active'));
+          e.target.classList.add('active');
+          currentFilter = e.target.dataset.filter;
+          renderProducts(currentFilter);
+        }
+      });
+    }
+
+    // Cart Toggle
+    const cartToggle = document.getElementById('cartToggle');
+    if (cartToggle) {
+      cartToggle.addEventListener('click', () => {
+        const cartSidebar = document.getElementById('cartSidebar');
+        if (cartSidebar) cartSidebar.classList.add('open');
+      });
+    }
+
+    const closeCart = document.getElementById('closeCart');
+    if (closeCart) {
+      closeCart.addEventListener('click', () => {
+        const cartSidebar = document.getElementById('cartSidebar');
+        if (cartSidebar) cartSidebar.classList.remove('open');
+      });
+    }
+
+    // Checkout Modal
+    const checkoutButton = document.getElementById('checkoutButton');
+    if (checkoutButton) {
+      checkoutButton.addEventListener('click', () => {
+        const checkoutModal = document.getElementById('checkoutModal');
+        const cartSidebar = document.getElementById('cartSidebar');
+        if (checkoutModal) checkoutModal.classList.add('active');
+        if (cartSidebar) cartSidebar.classList.remove('open');
+      });
+    }
+
+    const closeModal = document.getElementById('closeModal');
+    if (closeModal) {
+      closeModal.addEventListener('click', () => {
+        const checkoutModal = document.getElementById('checkoutModal');
+        if (checkoutModal) checkoutModal.classList.remove('active');
+      });
+    }
+
+    // Close modal when clicking outside
+    const checkoutModal = document.getElementById('checkoutModal');
+    if (checkoutModal) {
+      checkoutModal.addEventListener('click', (e) => {
+        // Close only if clicking directly on the overlay, not on modal content
+        if (e.target === checkoutModal) {
+          checkoutModal.classList.remove('active');
+        }
+      });
+    }
+
+    // Checkout Form
+    const checkoutForm = document.getElementById('checkoutForm');
+    if (checkoutForm) {
+      checkoutForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const formData = {
+          fullName: document.getElementById('fullName')?.value || '',
+          email: document.getElementById('email')?.value || '',
+          phone: document.getElementById('phone')?.value || '',
+          address: document.getElementById('address')?.value || '',
+          city: document.getElementById('city')?.value || '',
+          zipCode: document.getElementById('zipCode')?.value || '',
+          country: document.getElementById('country')?.value || '',
+          items: cart.map(item => ({
+            id: item.id,
+            name: item.name,
+            quantity: item.quantity,
+            price: parseFloat(item.price)
+          })),
+          total: cart.reduce((sum, item) => sum + (parseFloat(item.price) * item.quantity), 0),
+          user_id: currentUser?.id || null
+        };
+        
+        // Show loading state
+        const submitBtn = checkoutForm.querySelector('.submit-order');
+        const originalBtnText = submitBtn?.textContent || 'Place Order';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Processing...';
+        }
+        
+        try {
+          const response = await apiRequest('orders', 'POST', formData);
+          
+          if (response.success) {
+            // Show success message
+            const form = document.getElementById('checkoutForm');
+            const successMsg = document.getElementById('successMessage');
+            if (form) form.style.display = 'none';
+            if (successMsg) successMsg.classList.add('active');
+            
+            // Clear cart
+            cart = [];
+            updateCart();
+            
+            console.log('Order created successfully:', response.order);
+          } else {
+            throw new Error(response.error || 'Failed to create order');
+          }
+        } catch (error) {
+          console.error('Order submission error:', error);
+          alert('Failed to place order: ' + (error.message || 'Please try again'));
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+          }
+        }
+      });
+    }
+
+    // Continue Shopping
+    const continueShopping = document.getElementById('continueShopping');
+    if (continueShopping) {
+      continueShopping.addEventListener('click', () => {
+        const checkoutModal = document.getElementById('checkoutModal');
+        const form = document.getElementById('checkoutForm');
+        const successMsg = document.getElementById('successMessage');
+        if (checkoutModal) checkoutModal.classList.remove('active');
+        if (form) {
+          form.style.display = 'block';
+          form.reset();
+        }
+        if (successMsg) successMsg.classList.remove('active');
+      });
+    }
+
+    // CTA Button
+    const ctaButton = document.getElementById('ctaButton');
+    if (ctaButton) {
+      ctaButton.addEventListener('click', () => {
+        const mainContent = document.querySelector('.main-content');
+        if (mainContent) {
+          window.scrollTo({ top: mainContent.offsetTop - 100, behavior: 'smooth' });
+        }
+      });
+    }
+
+    // Nav Links
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (e.target && e.target.dataset.filter) {
+          const filter = e.target.dataset.filter;
+          document.querySelectorAll('.filter-button').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.filter === filter);
+          });
+          currentFilter = filter;
+          renderProducts(filter);
+          const mainContent = document.querySelector('.main-content');
+          if (mainContent) {
+            window.scrollTo({ top: mainContent.offsetTop - 100, behavior: 'smooth' });
+          }
+        }
+      });
+    });
+
+    // Element SDK Integration
+    async function onConfigChange(config) {
+      const storeName = document.getElementById('storeName');
+      const heroTitle = document.getElementById('heroTitle');
+      const heroSubtitle = document.getElementById('heroSubtitle');
+      const ctaButton = document.getElementById('ctaButton');
+      const cartTitle = document.getElementById('cartTitle');
+
+      if (storeName) storeName.textContent = config.store_name || defaultConfig.store_name;
+      if (heroTitle) heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+      if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      if (ctaButton) ctaButton.textContent = config.cta_button || defaultConfig.cta_button;
+      if (cartTitle) cartTitle.textContent = config.cart_title || defaultConfig.cart_title;
+
+      // Apply colors
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+      document.body.style.background = bgColor;
+      document.body.style.color = textColor;
+
+      document.querySelectorAll('.product-card, .cart-sidebar, .checkout-modal, .filter-button').forEach(el => {
+        el.style.background = surfaceColor;
+      });
+
+      document.querySelectorAll('.cart-button, .cta-button, .checkout-button, .submit-order, .continue-shopping').forEach(el => {
+        el.style.background = primaryColor;
+      });
+
+      document.querySelectorAll('.product-price, .cart-item-price, .logo').forEach(el => {
+        el.style.color = primaryColor;
+      });
+
+      // Apply font
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+      // Apply font size
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.documentElement.style.fontSize = `${baseSize}px`;
+    }
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['store_name', config.store_name || defaultConfig.store_name],
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+          ['cta_button', config.cta_button || defaultConfig.cta_button],
+          ['cart_title', config.cart_title || defaultConfig.cart_title]
+        ])
+      });
+    }
+
+    // Google Sign-In Configuration
+    // Note: Replace 'YOUR_GOOGLE_CLIENT_ID' with your actual Google OAuth Client ID
+    // Get one from: https://console.cloud.google.com/apis/credentials
+    // For production: Create OAuth 2.0 Client ID in Google Cloud Console
+    const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID'; // Replace with your Client ID
+
+    // Initialize Google Sign-In
+    function initializeGoogleSignIn() {
+      if (GOOGLE_CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID') {
+        // Demo mode - no Client ID configured
+        setupDemoGoogleSignIn();
+        return;
+      }
+
+      if (typeof google !== 'undefined' && google.accounts) {
+        // Set up the custom button click handler
+        const googleSignInButton = document.getElementById('googleSignInButton');
+        if (googleSignInButton) {
+          googleSignInButton.addEventListener('click', () => {
+            const tokenClient = google.accounts.oauth2.initTokenClient({
+              client_id: GOOGLE_CLIENT_ID,
+              scope: 'openid email profile',
+              callback: handleGoogleCredentialResponse
+            });
+            tokenClient.requestAccessToken();
+          });
+        }
+
+        // Optionally enable One Tap sign-in
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleOneTapSignIn,
+          auto_select: false,
+          cancel_on_tap_outside: true
+        });
+      } else {
+        // Fallback for demo: Use a simple mock Google Sign-In
+        setupDemoGoogleSignIn();
+      }
+    }
+
+    // Handle Google OAuth Token Response
+    function handleGoogleCredentialResponse(response) {
+      if (response.error) {
+        if (response.error !== 'popup_closed_by_user') {
+          showAuthError('Google sign-in was cancelled or failed. Please try again.');
+        }
+        return;
+      }
+
+      // Fetch user info using the access token
+      fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
+        headers: {
+          'Authorization': `Bearer ${response.access_token}`
+        }
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.error) {
+          showAuthError('Failed to retrieve user information from Google.');
+          return;
+        }
+        handleGoogleUserData(data);
+      })
+      .catch(error => {
+        console.error('Error fetching user info:', error);
+        showAuthError('Failed to sign in with Google. Please try again.');
+      });
+    }
+
+    // Handle Google One Tap Sign-In
+    function handleGoogleOneTapSignIn(response) {
+      if (response.credential) {
+        // Decode the JWT token to get user info
+        const payload = parseJwt(response.credential);
+        handleGoogleUserData({
+          email: payload.email,
+          name: payload.name,
+          picture: payload.picture,
+          sub: payload.sub
+        });
+      }
+    }
+
+    // Parse JWT token
+    function parseJwt(token) {
+      try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+        return JSON.parse(jsonPayload);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Handle Google user data
+    async function handleGoogleUserData(userData) {
+      if (!userData.email) {
+        showAuthError('Failed to retrieve email from Google. Please try again.');
+        return;
+      }
+
+      try {
+        const response = await apiRequest('auth?action=google', 'POST', {
+          email: userData.email,
+          name: userData.name || userData.email.split('@')[0],
+          google_id: userData.sub || userData.id || '',
+          picture: userData.picture || ''
+        });
+
+        if (response.success && response.user) {
+          currentUser = {
+            id: response.user.id,
+            email: response.user.email,
+            name: response.user.name,
+            role: response.user.role,
+            picture: response.user.picture,
+            provider: response.user.provider || 'google'
+          };
+          saveUserSession(currentUser);
+          updateUserUI();
+          showAuthSuccess(`Welcome ${currentUser.name}! Successfully signed in with Google.`);
+          
+          setTimeout(() => {
+            hideAuthModal();
+            redirectBasedOnRole(currentUser.role);
+          }, 1500);
+        } else {
+          showAuthError('Failed to authenticate with Google. Please try again.');
+        }
+      } catch (error) {
+        showAuthError(error.message || 'Failed to authenticate with Google. Please try again.');
+      }
+    }
+
+    // Demo Google Sign-In (fallback when Google API is not configured)
+    function setupDemoGoogleSignIn() {
+      const googleSignInButton = document.getElementById('googleSignInButton');
+      if (googleSignInButton) {
+        googleSignInButton.addEventListener('click', () => {
+          // Demo: Create a mock Google user
+          const demoEmail = prompt('Enter your email for demo Google Sign-In:');
+          if (demoEmail && demoEmail.includes('@')) {
+            const demoName = prompt('Enter your name:') || demoEmail.split('@')[0];
+            
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            let existingUser = users.find(u => u.email === demoEmail);
+
+            if (!existingUser) {
+              existingUser = {
+                name: demoName,
+                email: demoEmail,
+                provider: 'google'
+              };
+              users.push(existingUser);
+              localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            currentUser = {
+              email: existingUser.email,
+              name: existingUser.name,
+              provider: 'google'
+            };
+
+            saveUserSession(currentUser);
+            updateUserUI();
+            showAuthSuccess(`Welcome ${currentUser.name}! Successfully signed in with Google (Demo Mode).`);
+            
+            setTimeout(() => {
+              hideAuthModal();
+            }, 1500);
+          } else if (demoEmail) {
+            showAuthError('Please enter a valid email address.');
+          }
+        });
+      }
+    }
+
+    // Auth Functions
+    function showAuthModal() {
+      const authModal = document.getElementById('authModal');
+      if (authModal) {
+        authModal.classList.add('active');
+        resetAuthForm();
+      }
+    }
+
+    function hideAuthModal() {
+      const authModal = document.getElementById('authModal');
+      if (authModal) {
+        authModal.classList.remove('active');
+        resetAuthForm();
+      }
+    }
+
+    function resetAuthForm() {
+      const form = document.getElementById('authForm');
+      const errorDiv = document.getElementById('authError');
+      const successDiv = document.getElementById('authSuccess');
+      if (form) form.reset();
+      if (errorDiv) {
+        errorDiv.classList.remove('active');
+        errorDiv.textContent = '';
+      }
+      if (successDiv) {
+        successDiv.classList.remove('active');
+        successDiv.textContent = '';
+      }
+    }
+
+    function switchAuthMode(isLogin) {
+      isLoginMode = isLogin;
+      const loginTab = document.getElementById('loginTab');
+      const signupTab = document.getElementById('signupTab');
+      const nameGroup = document.getElementById('nameGroup');
+      const confirmPasswordGroup = document.getElementById('confirmPasswordGroup');
+      const roleGroup = document.getElementById('roleGroup');
+      const authSubmitBtn = document.getElementById('authSubmitBtn');
+      const authModalTitle = document.getElementById('authModalTitle');
+      const googleSignInText = document.getElementById('googleSignInText');
+
+      if (loginTab && signupTab) {
+        if (isLogin) {
+          loginTab.classList.add('active');
+          signupTab.classList.remove('active');
+          if (nameGroup) nameGroup.style.display = 'none';
+          if (confirmPasswordGroup) confirmPasswordGroup.style.display = 'none';
+          if (roleGroup) roleGroup.style.display = 'none';
+          if (authSubmitBtn) authSubmitBtn.textContent = 'Login';
+          if (authModalTitle) authModalTitle.textContent = 'Login';
+          if (googleSignInText) googleSignInText.textContent = 'Continue with Google';
+        } else {
+          loginTab.classList.remove('active');
+          signupTab.classList.add('active');
+          if (nameGroup) nameGroup.style.display = 'block';
+          if (confirmPasswordGroup) confirmPasswordGroup.style.display = 'block';
+          if (roleGroup) roleGroup.style.display = 'block';
+          if (authSubmitBtn) authSubmitBtn.textContent = 'Sign Up';
+          if (authModalTitle) authModalTitle.textContent = 'Sign Up';
+          if (googleSignInText) googleSignInText.textContent = 'Sign up with Google';
+        }
+      }
+      resetAuthForm();
+    }
+
+    function showAuthError(message) {
+      const errorDiv = document.getElementById('authError');
+      if (errorDiv) {
+        errorDiv.textContent = message;
+        errorDiv.classList.add('active');
+      }
+    }
+
+    function showAuthSuccess(message) {
+      const successDiv = document.getElementById('authSuccess');
+      if (successDiv) {
+        successDiv.textContent = message;
+        successDiv.classList.add('active');
+      }
+    }
+
+    async function handleLogin(email, password) {
+      try {
+        const response = await apiRequest('auth?action=login', 'POST', {
+          email: email,
+          password: password
+        });
+
+        if (response.success && response.user) {
+          currentUser = {
+            id: response.user.id,
+            email: response.user.email,
+            name: response.user.name,
+            role: response.user.role,
+            picture: response.user.picture,
+            provider: response.user.provider
+          };
+          saveUserSession(currentUser);
+          updateUserUI();
+          showAuthSuccess('Login successful! Welcome back.');
+          setTimeout(() => {
+            hideAuthModal();
+            redirectBasedOnRole(currentUser.role);
+          }, 1500);
+          return true;
+        } else {
+          showAuthError('Login failed. Please try again.');
+          return false;
+        }
+      } catch (error) {
+        showAuthError(error.message || 'Invalid email or password. Please try again.');
+        return false;
+      }
+    }
+
+    async function handleSignup(name, email, password, confirmPassword) {
+      // Validate inputs
+      if (!name || name.trim() === '') {
+        showAuthError('Please enter your full name.');
+        return false;
+      }
+
+      if (!email || !email.includes('@')) {
+        showAuthError('Please enter a valid email address.');
+        return false;
+      }
+
+      if (!password || password.length < 6) {
+        showAuthError('Password must be at least 6 characters long.');
+        return false;
+      }
+
+      if (password !== confirmPassword) {
+        showAuthError('Passwords do not match. Please try again.');
+        return false;
+      }
+
+      // Get user role
+      const roleSelect = document.getElementById('userRole');
+      const role = roleSelect ? roleSelect.value : 'buyer';
+
+      try {
+        const response = await apiRequest('auth?action=register', 'POST', {
+          name: name.trim(),
+          email: email.trim(),
+          password: password,
+          role: role
+        });
+
+        if (response.success && response.user) {
+          currentUser = {
+            id: response.user.id,
+            email: response.user.email,
+            name: response.user.name,
+            role: response.user.role,
+            picture: response.user.picture,
+            provider: response.user.provider
+          };
+          saveUserSession(currentUser);
+          updateUserUI();
+          showAuthSuccess('Account created successfully! Welcome to THEOVERLORD.');
+          setTimeout(() => {
+            hideAuthModal();
+            redirectBasedOnRole(currentUser.role);
+          }, 1500);
+          return true;
+        } else {
+          showAuthError('Registration failed. Please try again.');
+          return false;
+        }
+      } catch (error) {
+        showAuthError(error.message || 'Registration failed. Please try again.');
+        return false;
+      }
+    }
+
+    function handleLogout() {
+      clearUserSession();
+      const userMenuDropdown = document.getElementById('userMenuDropdown');
+      if (userMenuDropdown) userMenuDropdown.classList.remove('active');
+      // Redirect to home if on seller page
+      if (window.location.pathname.includes('seller.html')) {
+        window.location.href = 'index.html';
+      }
+    }
+
+    // Auth Event Listeners
+    const userIcon = document.getElementById('userIcon');
+    if (userIcon) {
+      userIcon.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (currentUser) {
+          const userMenuDropdown = document.getElementById('userMenuDropdown');
+          if (userMenuDropdown) {
+            userMenuDropdown.classList.toggle('active');
+          }
+        } else {
+          showAuthModal();
+        }
+      });
+    }
+
+    // Buyer Signup/Login Button
+    const buyerSignupBtn = document.getElementById('buyerSignupBtn');
+    if (buyerSignupBtn) {
+      buyerSignupBtn.addEventListener('click', () => {
+        showAuthModal();
+        switchAuthMode(false); // Show signup tab
+        const roleSelect = document.getElementById('userRole');
+        if (roleSelect) roleSelect.value = 'buyer';
+      });
+    }
+
+    // Seller Signup/Login Button
+    const sellerSignupBtn = document.getElementById('sellerSignupBtn');
+    if (sellerSignupBtn) {
+      sellerSignupBtn.addEventListener('click', () => {
+        showAuthModal();
+        switchAuthMode(false); // Show signup tab
+        const roleSelect = document.getElementById('userRole');
+        if (roleSelect) roleSelect.value = 'seller';
+      });
+    }
+
+    // Close user menu when clicking outside
+    document.addEventListener('click', (e) => {
+      const userMenu = document.querySelector('.user-menu');
+      const userMenuDropdown = document.getElementById('userMenuDropdown');
+      if (userMenuDropdown && userMenu && !userMenu.contains(e.target)) {
+        userMenuDropdown.classList.remove('active');
+      }
+    });
+
+    const loginMenuItem = document.getElementById('loginMenuItem');
+    if (loginMenuItem) {
+      loginMenuItem.addEventListener('click', () => {
+        showAuthModal();
+        switchAuthMode(true);
+        const userMenuDropdown = document.getElementById('userMenuDropdown');
+        if (userMenuDropdown) userMenuDropdown.classList.remove('active');
+      });
+    }
+
+    const logoutMenuItem = document.getElementById('logoutMenuItem');
+    if (logoutMenuItem) {
+      logoutMenuItem.addEventListener('click', () => {
+        handleLogout();
+        const userMenuDropdown = document.getElementById('userMenuDropdown');
+        if (userMenuDropdown) userMenuDropdown.classList.remove('active');
+      });
+    }
+
+    const loginTab = document.getElementById('loginTab');
+    if (loginTab) {
+      loginTab.addEventListener('click', () => switchAuthMode(true));
+    }
+
+    const signupTab = document.getElementById('signupTab');
+    if (signupTab) {
+      signupTab.addEventListener('click', () => switchAuthMode(false));
+    }
+
+    const closeAuthModal = document.getElementById('closeAuthModal');
+    if (closeAuthModal) {
+      closeAuthModal.addEventListener('click', hideAuthModal);
+    }
+
+    const authModal = document.getElementById('authModal');
+    if (authModal) {
+      authModal.addEventListener('click', (e) => {
+        if (e.target === authModal) {
+          hideAuthModal();
+        }
+      });
+    }
+
+    const authForm = document.getElementById('authForm');
+    if (authForm) {
+      authForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById('emailAuth')?.value || '';
+        const password = document.getElementById('passwordAuth')?.value || '';
+        const name = document.getElementById('fullNameAuth')?.value || '';
+        const confirmPassword = document.getElementById('confirmPasswordAuth')?.value || '';
+
+        if (isLoginMode) {
+          handleLogin(email, password);
+        } else {
+          handleSignup(name, email, password, confirmPassword);
+        }
+      });
+    }
+
+
+    // Initialize Google Sign-In when page loads
+    function initGoogleSignInOnLoad() {
+      // If no Client ID is configured, use demo mode immediately
+      if (GOOGLE_CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID') {
+        setupDemoGoogleSignIn();
+        return;
+      }
+
+      // Wait for Google Identity Services to load
+      if (typeof google !== 'undefined' && google.accounts) {
+        initializeGoogleSignIn();
+      } else {
+        // Retry after a short delay
+        let retries = 0;
+        const maxRetries = 10;
+        const checkInterval = setInterval(() => {
+          retries++;
+          if (typeof google !== 'undefined' && google.accounts) {
+            clearInterval(checkInterval);
+            initializeGoogleSignIn();
+          } else if (retries >= maxRetries) {
+            clearInterval(checkInterval);
+            // Fallback to demo mode if Google API doesn't load
+            console.warn('Google Identity Services failed to load. Using demo mode.');
+            setupDemoGoogleSignIn();
+          }
+        }, 200);
+      }
+    }
+
+    // Initial Render
+    loadUserSession();
+    renderProducts(); // This will now load from API
+    
+    // Ensure UI is updated after load
+    if (!currentUser) {
+      const heroAuthButtons = document.getElementById('heroAuthButtons');
+      if (heroAuthButtons) heroAuthButtons.style.display = 'flex';
+    }
+    
+    // Initialize Google Sign-In
+    window.addEventListener('load', () => {
+      initGoogleSignInOnLoad();
+    });
+    
+    // Also try immediately if already loaded
+    if (document.readyState === 'complete') {
+      initGoogleSignInOnLoad();
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a606c87d7658a6b',t:'MTc2NDQwMTY4MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
