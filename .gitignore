@@ -1,0 +1,6 @@
+# Ignore Database Secrets
+*PASSWORD*
+*LOGIN*
+config.php
+*.sh
+database/*.sql
